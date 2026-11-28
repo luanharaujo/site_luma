@@ -132,6 +132,10 @@
     /* the taller content pushes the text up over the photo: keep the top of the photo clear (the page scrolls) */
     .conteudo { padding-top: 42svh; }
     .conteudo .sub { text-shadow: 0 1px 10px rgba(0,0,0,.8); }
+    @media (min-width: 900px) and (min-aspect-ratio: 4/3) {
+      .workshop { max-width: 480px; }
+      .capa .conteudo { padding-block: 24px; }
+    }
     /* workshop:end */
     .rodape { margin-top: 22px; font-size: .82rem; color: #9fb3a5; }
 
