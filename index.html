@@ -117,6 +117,22 @@
     .treinos:hover { background: #eef7f0; }
     .insta { background: rgba(255,255,255,.08); color: #fff; border: 1.5px solid rgba(255,255,255,.55); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
     .insta:hover { background: rgba(255,255,255,.16); }
+    /* workshop:start (temporary banner: delete this block and the HTML one after the event) */
+    .workshop {
+      width: 100%; max-width: 420px; margin-top: 24px; padding: 20px; border-radius: 22px;
+      background: #fff; color: var(--noite); text-align: left;
+      box-shadow: 0 14px 40px rgba(0,0,0,.45);
+    }
+    .workshop h2 { color: var(--verde); font-size: 1.7rem; font-weight: 700; line-height: 1.12; text-wrap: balance; }
+    .workshop p { margin-top: 8px; font-size: 1rem; line-height: 1.45; }
+    .workshop .quando { font-weight: 600; color: var(--verde); }
+    .workshop .botao { margin-top: 16px; background: var(--verde); color: #fff; }
+    .workshop .botao:hover { background: #144a27; }
+    .workshop + .botoes { margin-top: 12px; }
+    /* the taller content pushes the text up over the photo: keep the top of the photo clear (the page scrolls) */
+    .conteudo { padding-top: 42svh; }
+    .conteudo .sub { text-shadow: 0 1px 10px rgba(0,0,0,.8); }
+    /* workshop:end */
     .rodape { margin-top: 22px; font-size: .82rem; color: #9fb3a5; }
 
     @media (min-width: 900px) and (min-aspect-ratio: 4/3) {
@@ -150,6 +166,14 @@
       <img class="logo" src="img/logo-branca.svg" alt="" />
       <h1>Duo LuMa</h1>
       <p class="sub">Mão a mão e partner stunt em Brasília. Luan e Mari.</p>
+      <!-- workshop:start (temporary banner: delete this block and the CSS one after the event) -->
+      <section class="workshop" aria-labelledby="workshop-titulo">
+        <h2 id="workshop-titulo">[Título do workshop]</h2>
+        <p class="quando">[Datas] · [Local] · [Valor]</p>
+        <p>[Texto curto explicando o workshop: o que é, com quem e para quem.]</p>
+        <a class="botao" href="#link-do-formulario" target="_blank" rel="noopener">Fazer inscrição</a>
+      </section>
+      <!-- workshop:end -->
       <nav class="botoes" aria-label="Links principais">
         <a class="botao treinos" href="/treinos/">
           Treine com a gente
