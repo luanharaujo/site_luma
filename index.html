@@ -117,16 +117,17 @@
       .aviso.direto::details-content { transition: none; }
       .aviso summary::after { transition: rotate .24s ease-out; }
     }
-    /* tablet, landscape phone and desktop: rows on the left, the whole photo standing on the right */
+    /* tablet, landscape phone and desktop: rows on the left, the photo standing on the right
+       (136vw: in a narrow tall column, a taller photo would crop the feet in the air) */
     @media (min-width: 700px) or (min-aspect-ratio: 1/1) {
       .capa { display: grid; grid-template-columns: 1fr auto; }
-      .palco, .capa:not(:has(.aviso)) .palco { order: 2; position: sticky; top: 0; height: 100vh; width: min(50vw, 66.7vh); }
-      .linhas { align-self: center; padding: 112px 5vw calc(40px + var(--sa-b)) calc(7vw + var(--sa-l)); }
+      .palco, .capa:not(:has(.aviso)) .palco { order: 2; position: sticky; top: 0; height: min(100vh, 136vw); height: min(100svh, 136vw); width: min(50vw, 66.7vh); width: min(50vw, 66.7svh); }
+      .linhas { align-self: center; padding: calc(112px + var(--sa-t)) 5vw calc(40px + var(--sa-b)) calc(7vw + var(--sa-l)); }
       .nome { padding-bottom: 32px; }
       h1 { font-size: clamp(2.5rem, 8vw, 7.5rem); }
       .sub { margin-top: 14px; font-size: clamp(1rem, 1.4vw, 1.25rem); }
-      .logo-topo { top: 28px; left: calc(7vw + 20px + var(--sa-l)); }
-      .menu-duo { top: 100px; left: calc(7vw + 20px + var(--sa-l)); }
+      .logo-topo { top: calc(28px + var(--sa-t)); left: calc(7vw + 20px + var(--sa-l)); }
+      .menu-duo { top: calc(100px + var(--sa-t)); left: calc(7vw + 20px + var(--sa-l)); }
       .aviso summary { padding-block: 18px; }
       .link { min-height: 68px; }
     }
@@ -139,8 +140,8 @@
   <main class="capa">
     <div class="palco">
       <picture>
-        <source type="image/avif" srcset="img/capa-alta-700.avif 700w, img/capa-alta-1050.avif 1050w, img/capa-alta-1400.avif 1400w" sizes="(min-width: 700px) or (min-aspect-ratio: 1/1) min(50vw, 67vh), 100vw" />
-        <source type="image/webp" srcset="img/capa-alta-700.webp 700w, img/capa-alta-1050.webp 1050w, img/capa-alta-1400.webp 1400w" sizes="(min-width: 700px) or (min-aspect-ratio: 1/1) min(50vw, 67vh), 100vw" />
+        <source type="image/avif" srcset="img/capa-alta-700.avif 700w, img/capa-alta-1050.avif 1050w, img/capa-alta-1400.avif 1400w" sizes="(min-width: 700px) or (min-aspect-ratio: 1/1) 67vh, 100vw" />
+        <source type="image/webp" srcset="img/capa-alta-700.webp 700w, img/capa-alta-1050.webp 1050w, img/capa-alta-1400.webp 1400w" sizes="(min-width: 700px) or (min-aspect-ratio: 1/1) 67vh, 100vw" />
         <img class="foto" src="img/capa-alta.jpg" width="1400" height="2100" fetchpriority="high" decoding="async" alt="Mari no ar em toe touch, lançada pelo Luan, num treino na UnB" />
       </picture>
     </div>
