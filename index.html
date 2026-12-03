@@ -128,13 +128,13 @@
     .workshop .quando { font-weight: 600; color: var(--verde); }
     .workshop .botao { margin-top: 16px; background: var(--verde); color: #fff; }
     .workshop .botao:hover { background: #144a27; }
-    .workshop + .botoes { margin-top: 12px; }
+    .workshop ~ .botoes { margin-top: 12px; }
     /* the taller content pushes the text up over the photo: keep the top of the photo clear (the page scrolls) */
-    .conteudo { padding-top: 42svh; }
-    .conteudo .sub { text-shadow: 0 1px 10px rgba(0,0,0,.8); }
+    .conteudo:has(.workshop) { padding-top: 42svh; }
+    .conteudo:has(.workshop) .sub { text-shadow: 0 1px 10px rgba(0,0,0,.8); }
     @media (min-width: 900px) and (min-aspect-ratio: 4/3) {
       .workshop { max-width: 480px; }
-      .capa .conteudo { padding-block: 24px; }
+      .capa .conteudo:has(.workshop) { padding-block: 24px; }
     }
     /* workshop:end */
     .rodape { margin-top: 22px; font-size: .82rem; color: #9fb3a5; }
@@ -171,12 +171,16 @@
       <h1>Duo LuMa</h1>
       <p class="sub">Mão a mão e partner stunt em Brasília. Luan e Mari.</p>
       <!-- workshop:start (temporary banner: delete this block and the CSS one after the event) -->
-      <section class="workshop" aria-labelledby="workshop-titulo">
-        <h2 id="workshop-titulo">[Título do workshop]</h2>
-        <p class="quando">[Datas] · [Local] · [Valor]</p>
-        <p>[Texto curto explicando o workshop: o que é, com quem e para quem.]</p>
-        <a class="botao" href="#link-do-formulario" target="_blank" rel="noopener">Fazer inscrição</a>
+      <section class="workshop" aria-labelledby="workshop-titulo" data-ate="2027-01-08T00:00:00-03:00">
+        <h2 id="workshop-titulo">Mano a Mana: curso em Brasília</h2>
+        <p class="quando">04 e 07 de janeiro · segunda e quinta · 13h&nbsp;às&nbsp;16h · Galpoa</p>
+        <p>Curso de mão a mão com a Marília e o Dy. Aberto a todos os níveis, não precisa vir em dupla. Contribuição consciente: R$&nbsp;120, 160 ou 200. Não pode nesses dias? Marque no formulário quando você pode. Uma coprodução Mano a Mana, Duo LuMa e Galpoa.</p>
+        <a class="botao" href="https://docs.google.com/forms/d/e/1FAIpQLSfv6w_7Nswi1jI9kDWL66X5C1yypsRczWWL-sph07zfkPQkkQ/viewform" target="_blank" rel="noopener">Fazer inscrição</a>
       </section>
+      <script>
+        // the banner leaves the page by itself after the last day
+        (function () { var w = document.querySelector('.workshop'); if (w && Date.now() >= Date.parse(w.dataset.ate)) w.remove() })()
+      </script>
       <!-- workshop:end -->
       <nav class="botoes" aria-label="Links principais">
         <a class="botao treinos" href="/treinos/">
