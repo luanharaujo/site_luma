@@ -32,166 +32,176 @@
       unicode-range: U+20, U+44, U+4C-4D, U+61, U+6F, U+75;
     }
     :root {
-      --verde: #1a5c31;
-      --noite: #0b120d;
+      --verde: #1a5c31; --verde-escuro: #144a27; --mata: #0a2414;
+      --giz: #f1f6ef; --tinta: #14241a; --tinta-suave: #42564a; --claro-suave: #c3d6c9;
+      --linha: rgba(255,255,255,.2);
+      --t-nota: .9375rem; --t-texto: 1.0625rem; --t-aviso: clamp(1.0625rem, 5.4vw, 1.3125rem);
+      --raio: 18px; --margem: 20px;
+      --sa-t: env(safe-area-inset-top); --sa-b: env(safe-area-inset-bottom);
+      --sa-l: env(safe-area-inset-left); --sa-r: env(safe-area-inset-right);
+      color-scheme: dark; interpolate-size: allow-keywords;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body { height: 100%; background: var(--noite); }
-    body {
-      background: var(--noite);
-      color: #fff;
-      font-family: Figtree, system-ui, -apple-system, sans-serif;
-      -webkit-font-smoothing: antialiased;
-    }
-    .capa {
-      position: relative;
-      /* tela inteira, inclusive atrás da barra de status e da barrinha de baixo (app na tela de início) */
-      min-height: 100vh;
-      min-height: 100lvh;
-      min-height: 100dvh;
-      display: flex;
-      align-items: flex-end;
-      overflow: hidden;
-    }
-    .capa img.foto {
-      position: absolute; inset: 0;
-      width: 100%; height: 100%;
-      object-fit: cover;
-      object-position: 50% 30%;
-    }
-    .capa::after {
-      content: "";
-      position: absolute; inset: 0;
-      background:
-        linear-gradient(180deg, rgba(11,18,13,.55) 0, rgba(11,18,13,0) calc(70px + env(safe-area-inset-top))),
-        linear-gradient(180deg, rgba(11,18,13,0) 35%, rgba(11,18,13,.55) 60%, rgba(10,36,20,.96) 100%);
-    }
-    .conteudo {
-      position: relative; z-index: 1;
-      width: 100%;
-      padding: 0 calc(16px + env(safe-area-inset-right)) calc(28px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left));
-      display: flex; flex-direction: column; align-items: center; text-align: center;
-    }
-    .logo { width: 150px; height: 150px; filter: drop-shadow(0 6px 24px rgba(0,0,0,.45)); display: none; }
+    body { background: var(--mata); color: #fff; font: 400 var(--t-texto)/1.5 Figtree, system-ui, -apple-system, sans-serif; -webkit-font-smoothing: antialiased; }
+    a:focus-visible, summary:focus-visible, .logo-topo:focus-visible { outline: 3px solid #fff; outline-offset: -4px; }
+    /* Poster: the photo fills what the rows leave free. Its height does not depend on an open notice,
+       and 128vw is the shortest crop that still shows both of them from head to toe. */
+    .capa { position: relative; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; }
+    .palco { position: relative; flex: none; overflow: hidden; height: clamp(128vw + var(--sa-t), 100svh - 324px - var(--sa-b), 150vw); }
+    .capa:not(:has(.aviso)) .palco { height: max(128vw + var(--sa-t), 100svh - 206px - var(--sa-b)); }
+    .foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 90%; }
     .logo-topo {
-      position: absolute; z-index: 2; top: calc(12px + env(safe-area-inset-top)); left: calc(16px + env(safe-area-inset-left));
-      width: 64px; height: 64px; filter: drop-shadow(0 4px 14px rgba(0,0,0,.5));
+      position: absolute; z-index: 2; top: calc(12px + var(--sa-t)); left: calc(16px + var(--sa-l));
+      width: 64px; height: 64px; filter: drop-shadow(0 2px 8px rgba(0,0,0,.6));
     }
     /* menu do duo: só existe para o Luan e a Mari logados (o script liga) */
-    .logo-topo.do-duo, .logo.do-duo { cursor: pointer; -webkit-tap-highlight-color: transparent; }
-    .logo-topo.do-duo:active, .logo.do-duo:active { transform: scale(.94); }
+    .logo-topo.do-duo { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    .logo-topo.do-duo:active { scale: .94; }
     .menu-duo {
-      position: absolute; z-index: 3; top: calc(84px + env(safe-area-inset-top)); left: calc(16px + env(safe-area-inset-left));
-      min-width: 220px; padding: 8px; border-radius: 18px;
-      background: rgba(11,18,13,.82); border: 1px solid rgba(255,255,255,.18);
-      -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
-      box-shadow: 0 14px 40px rgba(0,0,0,.45);
+      position: absolute; z-index: 3; top: calc(84px + var(--sa-t)); left: calc(16px + var(--sa-l));
+      min-width: 220px; padding: 8px; border-radius: var(--raio); background: var(--mata); border: 1px solid var(--linha);
     }
     .menu-duo[hidden] { display: none; }
-    .menu-duo p { font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: #9fb3a5; padding: 6px 10px 4px; }
-    .menu-duo a {
-      display: block; padding: 12px 10px; border-radius: 12px;
-      color: #fff; text-decoration: none; font-weight: 600; font-size: 1.02rem;
-    }
+    .menu-duo p { font-size: var(--t-nota); color: var(--claro-suave); padding: 6px 10px 4px; }
+    .menu-duo a { display: block; padding: 12px 10px; border-radius: 12px; color: #fff; text-decoration: none; font-weight: 600; }
     .menu-duo a:hover, .menu-duo a:active { background: rgba(255,255,255,.1); }
-    h1 {
-      font-family: Fraunces, Georgia, serif;
-      font-variation-settings: "SOFT" 100;
-      font-weight: 650;
-      font-size: clamp(2.4rem, 9vw, 4.2rem);
-      line-height: 1;
-      margin-top: 10px;
-      letter-spacing: -.01em;
+    .linhas { flex: 1; padding-bottom: var(--sa-b); }
+    .nome { padding: 14px var(--margem); }
+    h1 { font: 650 2rem/1 Fraunces, Georgia, serif; font-variation-settings: "SOFT" 100; letter-spacing: -.01em; }
+    .sub { margin-top: 6px; font-size: clamp(.8125rem, 3.9vw, .9375rem); line-height: 1.35; color: var(--claro-suave); text-wrap: balance; }
+    .link {
+      display: flex; align-items: center; gap: 10px; min-height: 60px; padding: 8px var(--margem);
+      border-top: 1px solid var(--linha); color: #fff; font-weight: 600; text-decoration: none;
     }
-    .sub { margin-top: 10px; font-size: 1.05rem; color: #d6ecdc; max-width: 30ch; line-height: 1.4; }
-    .botoes { margin-top: 24px; width: 100%; max-width: 420px; display: grid; gap: 12px; }
+    .link:hover, .link:active { background: rgba(255,255,255,.08); }
+    .link svg { width: 22px; height: 22px; flex: none; }
+    .link::after { content: ""; width: 9px; height: 9px; margin: 0 7px 0 auto; border: solid var(--claro-suave); border-width: 2px 2px 0 0; rotate: 45deg; }
+    /* notice: one row that opens in place (copy the <details class="aviso"> block for a new one) */
+    .aviso { border-top: 1px solid var(--linha); }
+    .aviso summary {
+      display: grid; grid-template-columns: 1fr auto; column-gap: 16px; align-items: center;
+      padding: 12px var(--margem); cursor: pointer; list-style: none; line-height: 1.4;
+    }
+    .aviso summary::-webkit-details-marker { display: none; }
+    .aviso summary > * { grid-column: 1; }
+    .aviso summary::after {
+      content: ""; grid-area: 1 / 2 / span 3; width: 11px; height: 11px; margin: -6px 4px 0 0;
+      border: solid; border-width: 0 2.5px 2.5px 0; rotate: 45deg;
+    }
+    .aviso[open] summary::after { rotate: 225deg; margin-top: 6px; }
+    .aviso h2 { font-size: var(--t-aviso); font-weight: 700; line-height: 1.2; text-wrap: balance; }
+    .aviso .estado { margin-top: 2px; font-weight: 700; }
+    .aviso .quando { font-size: var(--t-nota); text-wrap: balance; }
+    .dentro { padding: 4px var(--margem) 24px; }
+    .dentro p { margin-bottom: 12px; max-width: 60ch; text-wrap: pretty; }
+    .dentro p:last-child { margin-bottom: 0; }
+    .dentro p a { color: inherit; font-weight: 600; text-underline-offset: 3px; }
+    .dentro .nota { font-size: var(--t-nota); }
     .botao {
-      display: flex; align-items: center; justify-content: center; gap: 10px;
-      min-height: 58px; border-radius: 18px;
-      font-size: 1.1rem; font-weight: 600; text-decoration: none;
-      transition: transform .15s ease, background .15s ease;
+      display: flex; align-items: center; justify-content: center; min-height: 56px; margin: 20px 0 16px;
+      border-radius: var(--raio); background: #fff; color: var(--verde); font-weight: 600; text-decoration: none;
     }
-    .botao:active { transform: scale(.98); }
-    .botao svg { width: 22px; height: 22px; flex: none; }
-    .treinos { background: #fff; color: var(--verde); box-shadow: 0 10px 30px rgba(0,0,0,.35); }
-    .treinos:hover { background: #eef7f0; }
-    .insta { background: rgba(255,255,255,.08); color: #fff; border: 1.5px solid rgba(255,255,255,.55); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
-    .insta:hover { background: rgba(255,255,255,.16); }
     /* workshop:start (temporary banner: delete this block and the HTML one after the event) */
-    .workshop {
-      width: 100%; max-width: 420px; margin-top: 24px; padding: 20px; border-radius: 22px;
-      background: #fff; color: var(--noite); text-align: left;
-      box-shadow: 0 14px 40px rgba(0,0,0,.45);
-    }
-    .workshop h2 { color: var(--verde); font-size: 1.7rem; font-weight: 700; line-height: 1.12; text-wrap: balance; }
-    .workshop p { margin-top: 8px; font-size: 1rem; line-height: 1.45; }
-    .workshop .quando { font-weight: 600; color: var(--verde); }
-    .workshop .botao { margin-top: 16px; background: var(--verde); color: #fff; }
-    .workshop .botao:hover { background: #144a27; }
-    .workshop ~ .botoes { margin-top: 12px; }
-    /* the taller content pushes the text up over the photo: keep the top of the photo clear (the page scrolls) */
-    .conteudo:has(.workshop) { padding-top: 42svh; }
-    .conteudo:has(.workshop) .sub { text-shadow: 0 1px 10px rgba(0,0,0,.8); }
-    @media (min-width: 900px) and (min-aspect-ratio: 4/3) {
-      .workshop { max-width: 480px; }
-      .capa .conteudo:has(.workshop) { padding-block: 24px; }
-    }
+    .workshop { background: var(--giz); color: var(--tinta); border: 0; }
+    .workshop summary { color: var(--verde); }
+    .workshop .nota { color: var(--tinta-suave); }
+    .workshop .dentro p a { color: var(--verde); }
+    .workshop .botao { background: var(--verde); color: #fff; }
+    .workshop .botao:hover { background: var(--verde-escuro); }
+    .workshop :focus-visible { outline-color: var(--verde); }
+    .workshop .botao:focus-visible { outline-offset: 3px; }
     /* workshop:end */
-    .rodape { margin-top: 22px; font-size: .82rem; color: #9fb3a5; }
-
-    @media (min-width: 900px) and (min-aspect-ratio: 4/3) {
-      .capa { align-items: center; }
-      .capa img.foto { object-position: 50% 50%; }
-      .capa::after { background: linear-gradient(90deg, rgba(10,36,20,.92) 0%, rgba(10,36,20,.55) 38%, rgba(11,18,13,0) 58%); }
-      .conteudo { width: 50%; max-width: 640px; padding: 0 0 0 7vw; align-items: flex-start; text-align: left; }
-      .logo { display: block; }
-      .logo-topo { display: none; }
-      .menu-duo { top: auto; left: 7vw; bottom: 8vh; }
-      .botoes { grid-template-columns: 1fr 1fr; max-width: 480px; }
+    @media (prefers-reduced-motion: no-preference) {
+      .aviso::details-content { block-size: 0; overflow: clip; transition: block-size .24s ease-out, content-visibility .24s allow-discrete; }
+      .aviso[open]::details-content { block-size: auto; }
+      .aviso.direto::details-content { transition: none; }
+      .aviso summary::after { transition: rotate .24s ease-out; }
+    }
+    /* tablet, landscape phone and desktop: rows on the left, the whole photo standing on the right */
+    @media (min-width: 700px) or (min-aspect-ratio: 1/1) {
+      .capa { display: grid; grid-template-columns: 1fr auto; }
+      .palco, .capa:not(:has(.aviso)) .palco { order: 2; position: sticky; top: 0; height: 100vh; width: min(50vw, 66.7vh); }
+      .linhas { align-self: center; padding: 112px 5vw calc(40px + var(--sa-b)) calc(7vw + var(--sa-l)); }
+      .nome { padding-bottom: 32px; }
+      h1 { font-size: clamp(2.5rem, 8vw, 7.5rem); }
+      .sub { margin-top: 14px; font-size: clamp(1rem, 1.4vw, 1.25rem); }
+      .logo-topo { top: 28px; left: calc(7vw + 20px + var(--sa-l)); }
+      .menu-duo { top: 100px; left: calc(7vw + 20px + var(--sa-l)); }
+      .aviso summary { padding-block: 18px; }
+      .link { min-height: 68px; }
+    }
+    @media (min-width: 1200px) and (min-aspect-ratio: 1/1) {
+      :root { --t-nota: 1rem; --t-texto: 1.125rem; --t-aviso: 1.75rem; }
     }
   </style>
 </head>
 <body>
   <main class="capa">
-    <picture>
-      <source media="(min-width: 900px) and (min-aspect-ratio: 4/3)" type="image/avif" srcset="img/capa-larga-1280.avif 1280w, img/capa-larga-1920.avif 1920w" sizes="100vw" />
-      <source media="(min-width: 900px) and (min-aspect-ratio: 4/3)" type="image/webp" srcset="img/capa-larga-1280.webp 1280w, img/capa-larga-1920.webp 1920w" sizes="100vw" />
-      <source media="(min-width: 900px) and (min-aspect-ratio: 4/3)" srcset="img/capa-larga.jpg" />
-      <source type="image/avif" srcset="img/capa-alta-700.avif 700w, img/capa-alta-1050.avif 1050w, img/capa-alta-1400.avif 1400w" sizes="100vw" />
-      <source type="image/webp" srcset="img/capa-alta-700.webp 700w, img/capa-alta-1050.webp 1050w, img/capa-alta-1400.webp 1400w" sizes="100vw" />
-      <img class="foto" src="img/capa-alta.jpg" width="1400" height="2100" fetchpriority="high" decoding="async" alt="Mari no ar em toe touch, lançada pelo Luan, num treino na UnB" />
-    </picture>
-    <img class="logo-topo" src="img/logo-branca.svg" alt="Logo do Duo LuMa" />
+    <div class="palco">
+      <picture>
+        <source type="image/avif" srcset="img/capa-alta-700.avif 700w, img/capa-alta-1050.avif 1050w, img/capa-alta-1400.avif 1400w" sizes="(min-width: 700px) or (min-aspect-ratio: 1/1) min(50vw, 67vh), 100vw" />
+        <source type="image/webp" srcset="img/capa-alta-700.webp 700w, img/capa-alta-1050.webp 1050w, img/capa-alta-1400.webp 1400w" sizes="(min-width: 700px) or (min-aspect-ratio: 1/1) min(50vw, 67vh), 100vw" />
+        <img class="foto" src="img/capa-alta.jpg" width="1400" height="2100" fetchpriority="high" decoding="async" alt="Mari no ar em toe touch, lançada pelo Luan, num treino na UnB" />
+      </picture>
+    </div>
+    <img class="logo-topo" src="img/logo-branca.svg" width="64" height="64" alt="Logo do Duo LuMa" />
     <nav class="menu-duo" id="menu-duo" hidden aria-label="Áreas do duo">
       <p>Só Luan e Mari</p>
       <a href="/adm/contabilidade/">Contabilidade</a>
     </nav>
-    <div class="conteudo">
-      <img class="logo" src="img/logo-branca.svg" alt="" />
-      <h1>Duo LuMa</h1>
-      <p class="sub">Mão a mão e partner stunt em Brasília. Luan e Mari.</p>
+    <div class="linhas">
+      <header class="nome">
+        <h1>Duo LuMa</h1>
+        <p class="sub">Mão a mão e partner stunt em Brasília. Luan e Mari.</p>
+      </header>
       <!-- workshop:start (temporary banner: delete this block and the CSS one after the event) -->
-      <section class="workshop" aria-labelledby="workshop-titulo" data-ate="2027-01-08T00:00:00-03:00">
-        <h2 id="workshop-titulo">Mano a Mana: curso em Brasília</h2>
-        <p class="quando">04 e 07 de janeiro · segunda e quinta · 13h&nbsp;às&nbsp;16h · Galpoa</p>
-        <p>Curso de mão a mão com a Marília e o Dy. Aberto a todos os níveis, não precisa vir em dupla. Contribuição consciente: R$&nbsp;120, 160 ou 200. Não pode nesses dias? Marque no formulário quando você pode. Uma coprodução Mano a Mana, Duo LuMa e Galpoa.</p>
-        <a class="botao" href="https://docs.google.com/forms/d/e/1FAIpQLSfv6w_7Nswi1jI9kDWL66X5C1yypsRczWWL-sph07zfkPQkkQ/viewform" target="_blank" rel="noopener">Fazer inscrição</a>
-      </section>
+      <details class="aviso workshop" id="curso" data-ate="2027-01-08T00:00:00-03:00">
+        <summary>
+          <h2>Mano a Mana: curso em Brasília</h2>
+          <span class="estado">Inscrições abertas</span>
+          <span class="quando"><b>04 e 07 de janeiro</b>&nbsp;· segunda&nbsp;e&nbsp;quinta&nbsp;· 13h&nbsp;às&nbsp;16h&nbsp;· Galpoa</span>
+        </summary>
+        <div class="dentro">
+          <p>A Marília e o Dy, da companhia Mano a Mana, vêm a Brasília em janeiro e vão dar um curso de mão a mão na Galpoa.</p>
+          <p>Criada em 2019 pelos artistas e professores Marília e Dyego, a companhia Mano a Mana reúne mais de 25 anos de experiência no circo. A dupla desenvolveu seu próprio método de ensino e, desde 2020, também organiza o Festival de Mão a Mão.</p>
+          <p>Aberto a todos os níveis, não precisa vir em dupla.</p>
+          <p><b>Contribuição consciente: R$&nbsp;120, 160 ou 200.</b> Se o valor for uma questão, <a href="https://api.whatsapp.com/send?phone=556132044860&amp;text=Oi%21%20Queria%20falar%20sobre%20o%20curso%20de%20m%C3%A3o%20a%20m%C3%A3o%20de%20janeiro." target="_blank" rel="noopener">fala com a gente</a>.</p>
+          <a class="botao" href="https://docs.google.com/forms/d/e/1FAIpQLSfv6w_7Nswi1jI9kDWL66X5C1yypsRczWWL-sph07zfkPQkkQ/viewform" target="_blank" rel="noopener">Fazer inscrição</a>
+          <p class="nota">A inscrição fica confirmada com o Pix e o comprovante no <a href="https://api.whatsapp.com/send?phone=556132044860&amp;text=Oi%21%20Queria%20falar%20sobre%20o%20curso%20de%20m%C3%A3o%20a%20m%C3%A3o%20de%20janeiro." target="_blank" rel="noopener">nosso WhatsApp</a>. Não pode nesses dias? Preencha o formulário mesmo assim, sem fazer o Pix, e marque quando você pode.</p>
+          <p class="nota">Uma coprodução Mano a Mana, Duo LuMa e Galpoa.</p>
+        </div>
+      </details>
       <script>
-        // the banner leaves the page by itself after the last day
-        (function () { var w = document.querySelector('.workshop'); if (w && Date.now() >= Date.parse(w.dataset.ate)) w.remove() })()
+        (function () {
+          var w = document.getElementById('curso')
+          // the banner leaves the page by itself after the last day (and #curso becomes a plain link to the cover)
+          if (Date.now() >= Date.parse(w.dataset.ate)) { w.remove(); return }
+          // duoluma.com.br/#curso opens the text, on load and with the page already open
+          function pedido() { return location.hash.toLowerCase() === '#curso' }
+          function abrir() {
+            if (!pedido()) return
+            w.classList.add('direto') // no animation: the text needs its full height before the scroll
+            w.open = true
+            w.scrollIntoView()
+            requestAnimationFrame(function () { requestAnimationFrame(function () { w.classList.remove('direto') }) })
+          }
+          if (pedido()) w.open = true
+          document.addEventListener('DOMContentLoaded', abrir)
+          addEventListener('hashchange', abrir)
+          // closing clears the hash, so tapping the same link again opens it again
+          w.addEventListener('toggle', function () { if (!w.open && pedido()) history.replaceState(null, '', location.pathname + location.search) })
+        })()
       </script>
       <!-- workshop:end -->
       <nav class="botoes" aria-label="Links principais">
-        <a class="botao treinos" href="/treinos/">
+        <a class="link" href="/treinos/">
           Treine com a gente
         </a>
-        <a class="botao insta" href="https://www.instagram.com/duo.lu.ma/" target="_blank" rel="noopener">
+        <a class="link" href="https://www.instagram.com/duo.lu.ma/" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
           @duo.lu.ma
         </a>
       </nav>
-      <p class="rodape">Brasília, DF</p>
     </div>
   </main>
   <script>
@@ -204,7 +214,7 @@
       try { tok = localStorage.getItem('luma_token') } catch (e) {}
       if (!tok) return
       var menu = document.getElementById('menu-duo')
-      var logos = document.querySelectorAll('.logo-topo, .logo')
+      var logos = document.querySelectorAll('.logo-topo')
       function ligar() {
         logos.forEach(function (l) {
           if (l.classList.contains('do-duo')) return
