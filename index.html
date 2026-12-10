@@ -111,6 +111,15 @@
     .workshop :focus-visible { outline-color: var(--verde); }
     .workshop .botao:focus-visible { outline-offset: 3px; }
     /* workshop:end */
+    /* pull to refresh */
+    html { overscroll-behavior-y: contain; }
+    .puxar {
+      position: fixed; z-index: 10; top: calc(var(--sa-t) - 52px); left: 50%; translate: -50% var(--puxado, 0px);
+      display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%;
+      background: #fff; color: var(--verde); font-size: 1.5rem; box-shadow: 0 4px 14px rgba(0,0,0,.35); pointer-events: none; opacity: .6;
+    }
+    .puxar[hidden] { display: none; }
+    .puxar.pronto { opacity: 1; }
     @media (prefers-reduced-motion: no-preference) {
       .aviso::details-content { block-size: 0; overflow: clip; transition: block-size .24s ease-out, content-visibility .24s allow-discrete; }
       .aviso[open]::details-content { block-size: auto; }
@@ -148,6 +157,7 @@
     <img class="logo-topo" src="img/logo-branca.svg" width="64" height="64" alt="Logo do Duo LuMa" />
     <nav class="menu-duo" id="menu-duo" hidden aria-label="Áreas do duo">
       <p>Só Luan e Mari</p>
+      <a href="/treinos/#/duo/cortes">Cortes</a>
       <a href="/adm/contabilidade/">Contabilidade</a>
     </nav>
     <div class="linhas">
@@ -205,6 +215,40 @@
       </nav>
     </div>
   </main>
+  <div class="puxar" id="puxar" hidden aria-hidden="true">&#8635;</div>
+  <script>
+    // Pull to refresh: the home screen app has no reload button. Dragging down at the top of the page
+    // fetches index.html again (GitHub Pages caches it for 10 minutes) and reloads.
+    (function () {
+      var LIMIT = 70
+      var mark = document.getElementById('puxar')
+      var start = null, pulled = 0, loading = false
+      function show(px) {
+        pulled = px
+        mark.hidden = px <= 0
+        mark.classList.toggle('pronto', px >= LIMIT)
+        mark.style.setProperty('--puxado', Math.min(px, LIMIT * 1.4) + 'px')
+      }
+      function cancel() { if (loading) return; start = null; show(0) }
+      addEventListener('touchstart', function (ev) {
+        if (loading) return
+        start = ev.touches.length === 1 && scrollY <= 0 ? ev.touches[0] : null
+      }, { passive: true })
+      addEventListener('touchmove', function (ev) {
+        if (!start || loading) return
+        var dx = ev.touches[0].clientX - start.clientX, dy = ev.touches[0].clientY - start.clientY
+        if (dy <= 0 || Math.abs(dx) > dy || scrollY > 0) { cancel(); return }
+        show(dy * 0.5)
+      }, { passive: true })
+      addEventListener('touchend', function () {
+        if (!start || pulled < LIMIT) { cancel(); return }
+        loading = true
+        fetch(location.pathname + location.search, { cache: 'reload' }).catch(function () {})
+          .then(function () { location.reload() })
+      }, { passive: true })
+      addEventListener('touchcancel', cancel, { passive: true })
+    })()
+  </script>
   <script>
     // Menu do duo: a capa lê o mesmo login do /treinos (localStorage "luma_token", mesma origem) e pergunta à API
     // quem é. Só o Luan e a Mari (duo_real) ganham o toque na logo. Isto só esconde o menu: os dados da área
