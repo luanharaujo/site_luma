@@ -243,8 +243,9 @@
       addEventListener('touchend', function () {
         if (!start || pulled < LIMIT) { cancel(); return }
         loading = true
-        fetch(location.pathname + location.search, { cache: 'reload' }).catch(function () {})
-          .then(function () { location.reload() })
+        // offline: keep the page on screen instead of reloading into an error with no way back
+        fetch(location.pathname + location.search, { cache: 'reload', signal: AbortSignal.timeout(8000) })
+          .then(function () { location.reload() }, function () { loading = false; cancel() })
       }, { passive: true })
       addEventListener('touchcancel', cancel, { passive: true })
     })()
