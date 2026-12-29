@@ -33,7 +33,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: bash .github/scripts/montar_site.sh _site
-      - uses: luanharaujo/web-quality-kit/actions/web-ci@e5e5933294adb39673737afd625b4a84956cb65e # v1.37.0
+      - uses: luanharaujo/web-quality-kit/actions/web-ci@85a8103d2ca325d88eeff29f36db9d4399b0791f # v1.39.0
         with:
           lang: pt
           html-globs: index.html
