@@ -84,7 +84,7 @@ jobs:
       contents: read
       actions: read
     steps:
-      - uses: luanharaujo/web-quality-kit/actions/web-live@e827e3230f122fa3bf6cfb270d24ffa426bddc8f # v1.40.0
+      - uses: luanharaujo/web-quality-kit/actions/web-live@057279dcfa2d576f07ccc5a26a4bb01aae13a2c9 # v1.41.0
         with:
           base-url: https://duoluma.com.br
           pages-artifact: "true"
